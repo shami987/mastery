@@ -1,6 +1,6 @@
-import React, { useState } from "react";
+import React from "react";
 import { NavLink } from "react-router-dom";
-import { Grid2X2, Send, Tag, BarChart3, Settings, Menu, X } from "lucide-react";
+import { Grid2X2, Send, Tag, BarChart3, Settings, X } from "lucide-react";
 
 export default function Sidebar({ mobileOpen, setMobileOpen }) {
   const NavItem = ({ to, Icon, children }) => (
@@ -60,12 +60,6 @@ export default function Sidebar({ mobileOpen, setMobileOpen }) {
                 Settings
               </NavItem>
             </nav>
-
-            {/* <div className="mt-8">
-              <button className="w-full text-left px-4 py-3 rounded-lg border">
-                Sign Out
-              </button>
-            </div> */}
           </div>
         </div>
       )}

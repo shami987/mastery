@@ -1,18 +1,16 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import Layout from "./Layout";
 import AddCategoryModal from "./AddCategoryModal";
 import DeleteConfirmModal from "./DeleteConfirmModal";
 import useFirebaseCategories from "../hooks/useFirebaseCategories";
 
-
-
 export default function CategoriesPage() {
-    const {
+  const {
     categories,
     addCategory,
     updateCategory,
     deleteCategory,
-    loading,
+    loading, // ✅ we’ll use this now
   } = useFirebaseCategories();
 
   const [modalOpen, setModalOpen] = useState(false);
@@ -20,17 +18,16 @@ export default function CategoriesPage() {
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [deleteItem, setDeleteItem] = useState(null);
 
-
   const income = categories.filter((c) => c.type === "Income");
   const expense = categories.filter((c) => c.type === "Expense");
 
-const handleAdd = (cat) => {
-  if (cat.id) {
-    updateCategory(cat.id, cat);
-  } else {
-    addCategory(cat);
-  }
-};
+  const handleAdd = (cat) => {
+    if (cat.id) {
+      updateCategory(cat.id, cat);
+    } else {
+      addCategory(cat);
+    }
+  };
 
   const openNew = () => {
     setEditItem(null);
@@ -42,30 +39,25 @@ const handleAdd = (cat) => {
     setModalOpen(true);
   };
 
-  const handleDelete = (id) => {
-    if (!window.confirm("Delete this category?")) return;
-    deleteCategory(id);
-
-  };
-
   const handleDeleteClick = (cat) => {
     setDeleteItem(cat);
     setDeleteOpen(true);
   };
 
- const handleDeleteConfirm = () => {
-  if (!deleteItem) return;
-
-  // Delete from Firebase
-  deleteCategory(deleteItem.id);
-
-  // Close the modal and clear the selected item
-  setDeleteOpen(false);
-  setDeleteItem(null);
-};
+  const handleDeleteConfirm = () => {
+    if (!deleteItem) return;
+    deleteCategory(deleteItem.id);
+    setDeleteOpen(false);
+    setDeleteItem(null);
+  };
 
   return (
     <Layout pageTitle="Categories">
+      {/* Loading indicator */}
+      {loading && (
+        <div className="text-center py-4 text-gray-500">Loading categories...</div>
+      )}
+
       {/* Main Content Header */}
       <div className="flex items-center justify-between mb-8">
         <div>
@@ -90,7 +82,7 @@ const handleAdd = (cat) => {
           </h3>
           {income.length === 0 ? (
             <div className="text-center py-8">
-              <p className="text-gray-500">No income categories yet</p>
+              <p className="text-gray-500">No purchase categories yet</p>
             </div>
           ) : (
             <div className="space-y-3">
@@ -131,11 +123,11 @@ const handleAdd = (cat) => {
         {/* Expense Categories */}
         <div className="bg-white rounded-lg p-6 shadow-sm">
           <h3 className="text-xl font-semibold text-red-500 mb-4 flex items-center gap-2">
-           Sales Categories ({expense.length})
+            Sales Categories ({expense.length})
           </h3>
           {expense.length === 0 ? (
             <div className="text-center py-8">
-              <p className="text-gray-500">No expense categories yet</p>
+              <p className="text-gray-500">No sales categories yet</p>
             </div>
           ) : (
             <div className="space-y-3">
