@@ -35,9 +35,11 @@ const Login = () => {
         password
       );
       const user = userCredential.user;
+      // Get a valid ID token for the signed-in user
+      const token = await user.getIdToken();
 
       // Store user info in localStorage
-      localStorage.setItem("authToken", user.accessToken);
+      localStorage.setItem("authToken", token);
       localStorage.setItem(
         "userData",
         JSON.stringify({
@@ -79,9 +81,11 @@ const Login = () => {
         password
       );
       const user = userCredential.user;
+      // Get a valid ID token for the new user
+      const token = await user.getIdToken();
 
       // Store user info in localStorage
-      localStorage.setItem("authToken", user.accessToken);
+      localStorage.setItem("authToken", token);
       localStorage.setItem(
         "userData",
         JSON.stringify({
@@ -110,9 +114,11 @@ const Login = () => {
       const provider = new GoogleAuthProvider();
       const result = await signInWithPopup(auth, provider);
       const user = result.user;
+      // Get a valid ID token for the signed-in user
+      const token = await user.getIdToken();
 
       // Store user info in localStorage
-      localStorage.setItem("authToken", user.accessToken);
+      localStorage.setItem("authToken", token);
       localStorage.setItem(
         "userData",
         JSON.stringify({
