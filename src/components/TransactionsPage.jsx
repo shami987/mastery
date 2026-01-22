@@ -9,7 +9,6 @@ import Layout from "./Layout";
 import { toast } from "react-toastify";
 import ConfirmDeleteModal from "./ConfirmDeleteModal";
 
-
 export default function TransactionsPage() {
   const {
     transactions = [],
@@ -24,7 +23,6 @@ export default function TransactionsPage() {
   const [deleteModalOpen, setDeleteModalOpen] = useState(false);
   const [deleteId, setDeleteId] = useState(null);
   const [deleteItemName, setDeleteItemName] = useState("");
-
 
   const [filters, setFilters] = useState({
     search: "",
@@ -85,30 +83,28 @@ export default function TransactionsPage() {
   function clearFilters() {
     setFilters({ search: "", type: "all", category: "all" });
   }
-//handler to open the modal
+  //handler to open the modal
   function handleDelete(id, description) {
-  setDeleteId(id);
-  setDeleteItemName(description);
-  setDeleteModalOpen(true);
-}
-
-function confirmDelete() {
-  if (deleteId) {
-    deleteTransaction(deleteId);
-    toast.info(`Transaction "${deleteItemName}" deleted successfully!`);
+    setDeleteId(id);
+    setDeleteItemName(description);
+    setDeleteModalOpen(true);
   }
-  setDeleteModalOpen(false);
-  setDeleteId(null);
-  setDeleteItemName("");
-}
 
-
+  function confirmDelete() {
+    if (deleteId) {
+      deleteTransaction(deleteId);
+      toast.info(`Transaction "${deleteItemName}" deleted successfully!`);
+    }
+    setDeleteModalOpen(false);
+    setDeleteId(null);
+    setDeleteItemName("");
+  }
 
   return (
-    <Layout pageTitle="Transactions">
+    <Layout pageTitle="Product Movements">
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-6 gap-4">
         <div>
-          <h2 className="text-2xl font-bold">Transactions</h2>
+          <h2 className="text-2xl font-bold">Product Movements</h2>
           <p className="text-gray-500">
             View and manage all your financial transactions
           </p>
@@ -126,7 +122,7 @@ function confirmDelete() {
             onClick={handleAddClick}
             className="bg-green-600 text-white px-4 py-2 rounded-lg shadow hover:bg-green-700 transition-colors w-full sm:w-auto text-center"
           >
-            + Add Transaction
+            + Add Product
           </button>
         </div>
       </div>
@@ -155,12 +151,11 @@ function confirmDelete() {
         editItem={editItem}
       />
       <ConfirmDeleteModal
-  isOpen={deleteModalOpen}
-  onClose={() => setDeleteModalOpen(false)}
-  onConfirm={confirmDelete}
-  itemName={deleteItemName}
-/>
-
+        isOpen={deleteModalOpen}
+        onClose={() => setDeleteModalOpen(false)}
+        onConfirm={confirmDelete}
+        itemName={deleteItemName}
+      />
     </Layout>
   );
 }

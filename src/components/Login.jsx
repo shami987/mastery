@@ -1,5 +1,6 @@
 // src/components/Login.jsx
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { Mail, Lock, TrendingUp, AlertCircle } from "lucide-react";
 import {
   signInWithEmailAndPassword,
@@ -15,6 +16,7 @@ const Login = () => {
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const navigate = useNavigate();
 
   // Handle Email/Password Sign In
   const handleEmailSignIn = async () => {
@@ -45,11 +47,8 @@ const Login = () => {
         })
       );
 
-      // Replace the login page from browser history so back button doesn't return to it
-      window.history.replaceState({ path: "/" }, "", "/");
-
-      // Redirect to dashboard
-      window.location.href = "/";
+      // Redirect to dashboard (replace history so login isn't in back stack)
+      navigate("/", { replace: true });
     } catch (error) {
       console.error("Sign in error:", error);
       setError(getErrorMessage(error.code));
@@ -92,11 +91,8 @@ const Login = () => {
         })
       );
 
-      // Replace the login page from browser history so back button doesn't return to it
-      window.history.replaceState({ path: "/" }, "", "/");
-
-      // Redirect to dashboard
-      window.location.href = "/";
+      // Redirect to dashboard (replace history so login isn't in back stack)
+      navigate("/", { replace: true });
     } catch (error) {
       console.error("Sign up error:", error);
       setError(getErrorMessage(error.code));
@@ -127,11 +123,8 @@ const Login = () => {
         })
       );
 
-      // Replace the login page from browser history so back button doesn't return to it
-      window.history.replaceState({ path: "/" }, "", "/");
-
-      // Redirect to dashboard
-      window.location.href = "/";
+      // Redirect to dashboard (replace history so login isn't in back stack)
+      navigate("/", { replace: true });
     } catch (error) {
       console.error("Google sign in error:", error);
       setError(getErrorMessage(error.code));
@@ -180,12 +173,12 @@ const Login = () => {
           </div>
 
           <h1 className="text-5xl font-bold text-gray-900 mb-6 leading-tight">
-            Manage Your Money
+            Manage Your product
           </h1>
 
           <p className="text-xl text-gray-600 mb-10 leading-relaxed">
-            Track expenses, visualize spending patterns, and take control of
-            your finances with our intuitive personal finance tracker.
+            Track outgoing products, visualize spending patterns, and take control of
+            your products with our intuitive product management app.
           </p>
 
           <ul className="space-y-4">

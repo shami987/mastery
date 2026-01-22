@@ -31,8 +31,9 @@ export default function Sidebar({ mobileOpen, setMobileOpen }) {
           <div className="absolute left-0 top-0 bottom-0 w-64 bg-white shadow-lg p-6 overflow-auto">
             <div className="flex items-center justify-between mb-6">
               <div>
-                <div className="text-2xl font-bold text-green-600">Finance</div>
-                <div className="text-sm text-gray-400">Personal Tracker</div>
+                <div className="text-2xl font-bold text-green-600">
+                  Product Management System
+                </div>
               </div>
               <button
                 onClick={() => setMobileOpen(false)}
@@ -44,10 +45,10 @@ export default function Sidebar({ mobileOpen, setMobileOpen }) {
 
             <nav className="flex flex-col gap-6 text-gray-700">
               <NavItem to="/" Icon={Grid2X2}>
-                Dashboard
+                Product Overview
               </NavItem>
               <NavItem to="/transactions" Icon={Send}>
-                Transactions
+                Product Movements
               </NavItem>
               <NavItem to="/categories" Icon={Tag}>
                 Categories
@@ -72,16 +73,17 @@ export default function Sidebar({ mobileOpen, setMobileOpen }) {
       {/* Desktop sidebar */}
       <aside className="hidden md:flex fixed top-0 left-0 h-screen w-72 bg-white border-r px-6 pt-6 pb-6 flex-col z-40">
         <div className="mb-8">
-          <div className="text-2xl font-bold text-green-600">Finance</div>
-          <div className="text-sm text-gray-400">Personal Tracker</div>
+          <div className="text-2xl font-bold text-green-600">
+            Product Management System
+          </div>
         </div>
 
         <nav className="flex flex-col gap-6 text-gray-700">
           <NavItem to="/" Icon={Grid2X2}>
-            Dashboard
+            Product Overview
           </NavItem>
           <NavItem to="/transactions" Icon={Send}>
-            Transactions
+            Product Movements
           </NavItem>
           <NavItem to="/categories" Icon={Tag}>
             Categories
@@ -94,9 +96,7 @@ export default function Sidebar({ mobileOpen, setMobileOpen }) {
           </NavItem>
         </nav>
 
-        <div className="mt-auto">
-
-        </div>
+        <div className="mt-auto"></div>
       </aside>
     </>
   );

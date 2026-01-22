@@ -34,7 +34,6 @@ export default function Header({ onAdd, onExport }) {
 
   return (
     <>
-   
       {/* Top Bar - Transactions Title + User Profile */}
       <div className="flex items-center justify-between mb-6 pb-6 border-b">
         <h1 className="text-2xl font-bold">Transactions</h1>
@@ -85,9 +84,9 @@ export default function Header({ onAdd, onExport }) {
       {/* Main Content Header */}
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h1 className="text-3xl font-bold mb-2">Transactions</h1>
+          <h1 className="text-3xl font-bold mb-2">Product Movements</h1>
           <p className="text-gray-500">
-            View and manage all your financial transactions
+            View and manage all your products
           </p>
         </div>
 
@@ -103,7 +102,7 @@ export default function Header({ onAdd, onExport }) {
             onClick={onAdd}
             className="bg-green-600 text-white px-4 py-2 rounded-lg shadow hover:bg-green-700 transition-colors"
           >
-            + Add Transaction
+            + Add Product
           </button>
         </div>
       </div>

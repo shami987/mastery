@@ -78,29 +78,6 @@ const MainDashboard = () => {
     // initial check
     checkAuth();
 
-    // Block back button from returning to login
-    const handlePopState = (e) => {
-      const token = localStorage.getItem("authToken");
-      if (!token) {
-        navigate("/login", { replace: true });
-      } else {
-        // User is authenticated, prevent going back by pushing state forward
-        window.history.pushState(
-          { page: "dashboard" },
-          "",
-          window.location.href
-        );
-      }
-    };
-
-    // Replace current history entry so back doesn't go to login
-    window.history.replaceState(
-      { page: "dashboard" },
-      "",
-      window.location.href
-    );
-    window.addEventListener("popstate", handlePopState);
-
     // also listen for storage changes (logout in another tab)
     const onStorage = (e) => {
       if (e.key === "authToken" && !e.newValue) {
@@ -109,10 +86,7 @@ const MainDashboard = () => {
     };
     window.addEventListener("storage", onStorage);
 
-    return () => {
-      window.removeEventListener("popstate", handlePopState);
-      window.removeEventListener("storage", onStorage);
-    };
+    return () => window.removeEventListener("storage", onStorage);
   }, [navigate]);
 
   const handleCloseModal = () => {
@@ -170,7 +144,7 @@ const MainDashboard = () => {
   };
 
   return (
-    <Layout pageTitle="Dashboard">
+    <Layout pageTitle="Product Overview">
       <div className="space-y-6">
         <StatsCards totals={totals} />
 
@@ -208,11 +182,11 @@ const MainDashboard = () => {
           </div>
         </div>
 
-        {/* Recent Transactions */}
+        {/* Recent Product Updates */}
         <div className="bg-white rounded-lg p-4 sm:p-6 hover:shadow-md transition-shadow">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
             <h2 className="text-lg sm:text-xl font-bold text-gray-800">
-              Recent Transactions
+              Recent Product Updates
             </h2>
 
             <button
@@ -220,7 +194,7 @@ const MainDashboard = () => {
               className="bg-teal-500 hover:bg-teal-600 text-white px-4 py-2 rounded-lg flex items-center gap-2 w-full sm:w-auto"
             >
               <span className="text-xl">+</span>
-              <span>Add Transaction</span>
+              <span>Add Product</span>
             </button>
           </div>
 

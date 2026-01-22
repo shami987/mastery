@@ -81,7 +81,7 @@ export default function AnalyticsPage() {
       {/* Summary Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
         <div className="bg-white rounded-lg p-6 shadow-sm">
-          <p className="text-gray-600 text-sm font-medium mb-2">Total Income</p>
+          <p className="text-gray-600 text-sm font-medium mb-2">Total Products Added</p>
           <p className="text-3xl font-bold text-green-600">
             $
             {analyticsData.totalIncome.toLocaleString(undefined, {
@@ -92,7 +92,7 @@ export default function AnalyticsPage() {
         </div>
         <div className="bg-white rounded-lg p-6 shadow-sm">
           <p className="text-gray-600 text-sm font-medium mb-2">
-            Total Expense
+            Total Products Sold
           </p>
           <p className="text-3xl font-bold text-red-600">
             $
@@ -136,8 +136,8 @@ export default function AnalyticsPage() {
               <YAxis />
               <Tooltip />
               <Legend />
-              <Bar dataKey="income" fill="#14b8a6" />
-              <Bar dataKey="expense" fill="#f87171" />
+              <Bar dataKey="Product Added" fill="#14b8a6" />
+              <Bar dataKey="Product Sold" fill="#f87171" />
             </BarChart>
           </ResponsiveContainer>
         </div>
@@ -145,7 +145,7 @@ export default function AnalyticsPage() {
         {/* Income vs Expense */}
         <div className="bg-white rounded-lg p-6 shadow-sm">
           <h2 className="text-xl font-bold text-gray-800 mb-6">
-            Income vs Expense
+            Product Added vs Sold
           </h2>
           <ResponsiveContainer width="100%" height={300}>
             <PieChart>
@@ -192,8 +192,8 @@ export default function AnalyticsPage() {
               <YAxis />
               <Tooltip />
               <Legend />
-              <Bar dataKey="income" fill="#14b8a6" />
-              <Bar dataKey="expense" fill="#f87171" />
+              <Bar dataKey="Product Added" fill="#14b8a6" />
+              <Bar dataKey="Product Sold" fill="#f87171" />
             </BarChart>
           </ResponsiveContainer>
         ) : (

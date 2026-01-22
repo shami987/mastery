@@ -69,15 +69,15 @@ const handleAdd = (cat) => {
       {/* Main Content Header */}
       <div className="flex items-center justify-between mb-8">
         <div>
-          <h2 className="text-3xl font-bold mb-2">Categories</h2>
-          <p className="text-gray-500">Manage your transaction categories</p>
+          <h2 className="text-3xl font-bold mb-2">Product Categories</h2>
+          <p className="text-gray-500">Manage your product categories</p>
         </div>
 
         <button
           onClick={openNew}
           className="bg-green-600 text-white px-6 py-3 rounded-lg shadow hover:bg-green-700 transition-colors flex items-center gap-2"
         >
-          + Add Category
+          + Product Category
         </button>
       </div>
 
@@ -86,7 +86,7 @@ const handleAdd = (cat) => {
         {/* Income Categories */}
         <div className="bg-white rounded-lg p-6 shadow-sm">
           <h3 className="text-xl font-semibold text-green-600 mb-4 flex items-center gap-2">
-            Income Categories ({income.length})
+            Purchase Categories ({income.length})
           </h3>
           {income.length === 0 ? (
             <div className="text-center py-8">
@@ -131,7 +131,7 @@ const handleAdd = (cat) => {
         {/* Expense Categories */}
         <div className="bg-white rounded-lg p-6 shadow-sm">
           <h3 className="text-xl font-semibold text-red-500 mb-4 flex items-center gap-2">
-            Expense Categories ({expense.length})
+           Sales Categories ({expense.length})
           </h3>
           {expense.length === 0 ? (
             <div className="text-center py-8">

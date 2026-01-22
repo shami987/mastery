@@ -1,7 +1,7 @@
 // src/components/AddTransactionModal.jsx
 import React, { useState, useEffect } from "react";
 import { toast } from "react-toastify";
-import { createPortal } from "react-dom";   // ✅ import createPortal
+import { createPortal } from "react-dom"; // ✅ import createPortal
 
 export default function AddTransactionModal({
   isOpen,
@@ -16,13 +16,19 @@ export default function AddTransactionModal({
   const [date, setDate] = useState("");
   const [description, setDescription] = useState("");
 
-  const categories = ["Salary", "Food", "Transport", "Entertainment", "Shopping"];
+  const categories = [
+    "Electronics",
+    "Furniture",
+    "Groceries",
+    "clothing",
+    "office supplies",
+  ];
 
   useEffect(() => {
     if (editItem) {
       setType(editItem.type || "expense");
       setAmount(editItem.amount || "");
-      setCategory(editItem.category || "Salary");
+      setCategory(editItem.category || "");
       setDate(editItem.date || "");
       setDescription(editItem.description || "");
     } else {
@@ -49,7 +55,11 @@ export default function AddTransactionModal({
     };
 
     onAdd(newTransaction);
-    toast.success(editItem ? "Transaction updated successfully!" : "Transaction added successfully!");
+    toast.success(
+      editItem
+        ? "Transaction updated successfully!"
+        : "Transaction added successfully!",
+    );
     onClose();
   };
 
@@ -65,32 +75,32 @@ export default function AddTransactionModal({
         </button>
 
         <h2 className="text-2xl font-semibold mb-4">
-          {editItem ? "Edit Transaction" : "Add Transaction"}
+          {editItem ? "Edit Product" : "Add Product"}
         </h2>
 
-        {/* Expense / Income Toggle */}
+        {/* Stock In / Stock Out Toggle */}
         <div className="flex mb-4 bg-gray-100 p-1 rounded-lg">
           <button
             type="button"
             className={`flex-1 py-2 rounded-lg ${type === "expense" ? "bg-white shadow" : ""}`}
             onClick={() => setType("expense")}
           >
-            Expense
+            Stock Out
           </button>
           <button
             type="button"
             className={`flex-1 py-2 rounded-lg ${type === "income" ? "bg-white shadow" : ""}`}
             onClick={() => setType("income")}
           >
-            Income
+            Stock In
           </button>
         </div>
 
         {/* Form */}
         <form onSubmit={handleSubmit} className="space-y-4">
-          {/* Amount */}
+          {/* Price */}
           <div>
-            <label className="font-semibold">Amount *</label>
+            <label className="font-semibold">Price *</label>
             <input
               type="number"
               className="w-full border rounded-lg p-2"
@@ -100,9 +110,9 @@ export default function AddTransactionModal({
             />
           </div>
 
-          {/* Category Dropdown */}
+          {/* Product Category Dropdown */}
           <div>
-            <label className="font-semibold">Category *</label>
+            <label className="font-semibold">Product Category *</label>
             <div className="mt-2 relative">
               <button
                 type="button"
@@ -117,7 +127,12 @@ export default function AddTransactionModal({
                   viewBox="0 0 24 24"
                   stroke="currentColor"
                 >
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="2"
+                    d="M19 9l-7 7-7-7"
+                  />
                 </svg>
               </button>
 
@@ -164,6 +179,8 @@ export default function AddTransactionModal({
               onChange={(e) => setDescription(e.target.value)}
               required
             />
+
+
           </div>
 
           {/* Submit */}
@@ -176,6 +193,6 @@ export default function AddTransactionModal({
         </form>
       </div>
     </div>,
-    document.body
+    document.body,
   );
 }

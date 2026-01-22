@@ -71,7 +71,7 @@ export default function Layout({ children, pageTitle }) {
 
                   {/* Mobile-only app title next to menu button */}
                   <div className="ml-3 text-base font-semibold text-green-600 md:hidden whitespace-nowrap">
-                    Finance Tracker
+                    Product Management System
                   </div>
 
                   {/* Page title for md+ placed to the left so it sits near the sidebar */}
@@ -160,7 +160,7 @@ export default function Layout({ children, pageTitle }) {
         onAdd={(tx) => {
           // Dispatch a window event so other parts of the app can listen and handle persistence
           window.dispatchEvent(
-            new CustomEvent("add-transaction", { detail: tx })
+            new CustomEvent("add-transaction", { detail: tx }),
           );
           console.log("New transaction:", tx);
         }}

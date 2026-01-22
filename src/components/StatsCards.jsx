@@ -14,13 +14,13 @@ export default function StatsCards({ totals }) {
   if (!totals) return null; // or a loading spinner
   return (
     <div className="bg-white p-5 rounded-xl shadow flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
-      <Card title="Total Income" value={`$${totals.income.toFixed(2)}`} />
+      <Card title="Toal Product In" value={`$${totals.income.toFixed(2)}`} />
       <Card
-        title="Total Expense"
+        title="Total Product Out"
         value={`$${totals.expense.toFixed(2)}`}
         color="red"
       />
-      <Card title="Net Balance" value={`$${totals.net.toFixed(2)}`} />
+      <Card title="Balance" value={`$${totals.net.toFixed(2)}`} />
     </div>
   );
 }

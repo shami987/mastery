@@ -104,7 +104,7 @@ export default function AddCategoryModal({ isOpen, onClose, onAdd, editItem }) {
 
               {typeOpen && (
                 <div className="absolute left-0 right-0 mt-2 bg-white border rounded-lg shadow-lg z-20">
-                  {["Expense", "Income"].map((option) => (
+                  {["Product Sold", "Product Added"].map((option) => (
                     <button
                       key={option}
                       type="button"
